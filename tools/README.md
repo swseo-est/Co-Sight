@@ -1,69 +1,13 @@
-# Cosight 构建指南
+# `tools` 디렉토리
 
-本指南将帮助你完成 Cosight 的构建过程，包括前端构建和可执行文件打包。
+이 디렉토리는 Co-Sight 프로젝트를 관리하기 위한 다양한 빌드 스크립트와 유틸리티를 포함합니다. 이 스크립트들은 프론트엔드 에셋을 빌드하고 전체 애플리케이션을 단일 실행 파일로 패키징하는 과정을 자동화합니다.
 
-## 环境准备
+## 주요 파일 및 목적:
 
-### 1. Python 环境
-确保你已经安装了 Python 3.8 或更高版本。
+- **`build_web.py`**: 이 파이썬 스크립트는 프론트엔드 빌드 과정을 처리합니다. `cosight_ui` 디렉토리로 이동하여 `npm run build` 명령을 실행해 Angular 애플리케이션을 컴파일한 다음, 결과로 생성된 정적 에셋(HTML, CSS, JS)을 `cosight_server/web` 디렉토리로 복사합니다. 이를 통해 프론트엔드가 백엔드 서버에 의해 제공될 수 있습니다.
 
-### 2. 安装 PyInstaller
-```bash
-# 安装最新版本的 PyInstaller
-pip install pyinstaller
+- **`build.py`**: 이 파이썬 스크립트는 전체 파이썬 백엔드를 PyInstaller를 사용하여 단일 실행 파일로 패키징하는 데 사용됩니다. 파이썬 인터프리터, 모든 필수 라이브러리, 그리고 애플리케이션 코드를 하나의 배포 가능한 파일로 묶습니다.
 
-# 如果需要特定版本，例如：
-pip install pyinstaller==6.13.0
-```
+- **`Cosight.spec` / `NAE-Manus.spec`**: 이 `.spec` 파일들은 PyInstaller의 설정 파일입니다. PyInstaller에게 애플리케이션을 어떻게 번들링할지 지시하며, 메인 스크립트, 포함될 데이터 파일(웹 에셋 등), 그리고 다른 패키징 옵션과 같은 세부 사항을 지정합니다.
 
-### 3. Node.js 环境
-前端构建需要 Node.js 环境：
-1. 安装 Node.js (推荐 v16 或更高版本)
-2. 进入前端项目目录并安装依赖：
-```bash
-cd cosight_ui
-npm install
-```
-
-## 构建流程
-
-### 1. 构建前端 (build_web.py)
-这个脚本会构建前端代码并将其复制到正确的位置。
-
-```bash
-# 方法1：直接运行脚本
-python tools/build_web.py
-
-# 方法2：使用 VS Code 调试
-# 1. 打开 VS Code
-# 2. 按 F5 或点击调试按钮
-# 3. 选择 "Python: Build Web" 配置
-```
-
-脚本会：
-- 在 cosight_ui 目录下执行 `npm run build`
-- 清空 cosight_server/web 目录
-- 将构建后的文件复制到 cosight_server/web 目录
-
-### 2. 打包可执行文件 (build.py)
-这个脚本会将整个应用打包成一个可执行文件。
-
-```bash
-# 方法1：直接运行脚本
-python tools/build.py
-
-# 方法2：使用 VS Code 调试
-# 1. 打开 VS Code
-# 2. 按 F5 或点击调试按钮
-# 3. 选择 "Python: Build Executable" 配置
-```
-
-脚本会：
-- 创建必要的 spec 文件
-- 打包应用程序及其依赖
-- 复制所需的静态文件和配置
-- 创建启动脚本 (run.bat)
-
-## 输出文件
-
-构建完成后，你可以在以下位置找到输出文件： 
+이 도구들은 개발자가 프로덕션 준비가 된 빌드를 생성하고 Co-Sight 애플리케이션을 배포하는 데 필수적입니다. 이 디렉토리의 원래 README 파일은 이러한 빌드를 실행하기 위한 상세한 단계를 중국어로 제공했습니다.
